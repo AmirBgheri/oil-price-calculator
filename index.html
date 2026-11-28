@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاسبه‌گر قیمت روغن Toyota / Lexus</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/masrer.css">
+<style>
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+
+<div class="container">
+
+  <section class="hero">
+    <div>
+      <h1>محاسبه‌گر قیمت روغن Toyota / Lexus</h1>
+      <p>قیمت کالاها به درهم ذخیره می‌شود و با نرخ روز درهم، قیمت فروش به تومان محاسبه می‌شود.</p>
+    </div>
+    <div class="hero-badge">AED → TOMAN</div>
+  </section>
+
+  <section class="card">
+    <h2>نرخ روز درهم</h2>
+
+    <div class="rate-grid">
+      <div>
+        <label for="rateInput">هر ۱ درهم = چند تومان؟</label>
+        <input
+          id="rateInput"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="مثلاً 80,000"
+          oninput="formatRateInput(this)"
+        >
+      </div>
+
+      <button class="btn-primary" onclick="saveRate()">ذخیره نرخ امروز</button>
+      <button class="btn-light" onclick="clearRate()">پاک کردن نرخ</button>
+    </div>
+
+
+
+    <div class="status" id="rateStatus">آخرین بروزرسانی نرخ: —</div>
+  </section>
+
+  <section class="card">
+    <h2>لیست ثابت کالاها</h2>
+ 
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>کالا</th>
+            <th>شرح</th>
+            <th>قیمت کالا (AED)</th>
+            <th>قیمت نهایی (تومان)</th>
+            <th>معادل ریال</th>
+            <th>عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="productsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="actions" style="margin-top:14px">
+      <button class="btn-danger" onclick="clearAllPrices()">پاک کردن همه قیمت‌های ذخیره‌شده</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="summary">
+      <div class="stat">
+        <div class="stat-title">تعداد کالاهای ثابت</div>
+        <div class="stat-value" id="productCount">0</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-title">قیمت‌های ثبت‌شده</div>
+        <div class="stat-value" id="pricedCount">0</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-title">نرخ فعال درهم</div>
+        <div class="stat-value"><span id="activeRate">—</span> <span class="small">تومان</span></div>
+      </div>
+    </div>
+  </section>
+
+
+
+</div>
+
+<script src="js/master.js">
+
+</script>
+</body>
+</html>
